@@ -1,16 +1,23 @@
 import mongoose from "mongoose";
 
 const userSchema = new mongoose.Schema({
-    name:{
+    firstName:{
         type: String,
-        required:[true,'User Name is required'],
+        required:[true,'First Name is required'],
         trim : true,
-        minLength : 2,
+        minLength : 1,
+        maxLength : 58,
+    },
+    lastName:{
+        type: String,
+        required:[true,'Last Name is required'],
+        trim : true,
+        minLength : 1,
         maxLength : 58,
     },
     email:{
         type: String,
-        required:[true,'User Email is required'],
+        required:[true,'Email is required'],
         trim : true,
         locwercase : true,
         unique : true,
@@ -18,7 +25,7 @@ const userSchema = new mongoose.Schema({
     },
     password:{
         type : String,
-        required : true,
+        required : [true,'Password is required'],
         minLength : 6,
     }
 
