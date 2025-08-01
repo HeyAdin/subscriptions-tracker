@@ -11,7 +11,7 @@ const connectToMongoDB = async ()=>{
         console.log('connected to database in '+NODE_ENV+" mode"); 
     }
     catch(e){
-        console.e('Error connecting to database:',e);
+        console.log('Error connecting to database:',e);
         process.exit(1);
     }
 }

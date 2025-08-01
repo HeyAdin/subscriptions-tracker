@@ -9,14 +9,14 @@ export const authorizeUser = async (req, res, next) => {
             token = req.headers.authorization.split(' ')[1];
         }
         if (!token) {
-            return res.status(401).json({ message: "unauthorized",error:error.message });
+            return res.status(401).json({ message: "unauthorized" });
         }
 
         const decoded = jwt.verify(token, JWT_SECRET);
         const user = await User.findById(decoded.userId);
 
         if (!user) {
-            return res.status(401).json({ message: 'Unauthorized' });
+            return res.status(401).json({ message: 'unauthorized' });
         }
 
         req.user = user;
