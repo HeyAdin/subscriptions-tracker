@@ -2,7 +2,6 @@ import mongoose from "mongoose"
 import User from '../models/userModel.js'
 import bcrypt from 'bcrypt'
 import jwt from "jsonwebtoken";
-import zod, { ZodError } from 'zod';
 import { userInput } from "../types/user.js";
 
 import { JWT_EXPIRES, JWT_SECRET } from "../config/env.js";
