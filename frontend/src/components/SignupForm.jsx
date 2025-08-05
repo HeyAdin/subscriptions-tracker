@@ -69,7 +69,7 @@ export const SignupForm = () => {
         transition={{
             duration: 1
         }}
-        className=" xl:w-[30%] 2xl:w-[35%] xl:px-3 shadow flex flex-col items-center gap-5 2xl:gap-8 w-[100%] md:w-[50%]">
+        className=" xl:w-[30%] 2xl:w-[35%] xl:px-3 shadow flex flex-col items-center gap-5 2xl:gap-8 w-[100%] md:w-[50%] bg-[#7d5bd3]/20 backdrop-blur-7xl rounded-2xl justify-center ">
         {/* Form */}
         <h1 className="text-center xl:mt-2 xl:text-2xl font-bold 2xl:text-4xl text-2xl ">Signup</h1>
         <div className="flex flex-col 2xl:gap-2 ">
@@ -82,9 +82,9 @@ export const SignupForm = () => {
             {error ? <div className="text-red-700 text-sm text-center">{error}</div> : null}
             <button
                 onClick={submitForm}
-                className="bg-[#B1C8BE] text-center text-md py-1 px-4 xl:text-sm 2xl:text-2xl 2xl:w-[200px] xl:py-1 shadow-sm  rounded-sm mt-4 cursor-pointer hover:bg-[#456552] hover:text-[#b4fccf] xl:px-5 xl:w-[150px] m-auto transform hover:-translate-y-1 duration-300">Sign Up</button>
+                className="bg-[#e3b631] text-center text-md py-1 px-4 xl:text-sm 2xl:text-2xl 2xl:w-[200px] xl:py-1 shadow-sm  rounded-3xl mt-4 cursor-pointer hover:bg-[#fff] hover:text-[#7d5bd3] xl:px-5 xl:w-[150px] m-auto transform hover:-translate-y-1 duration-300">Sign Up</button>
         </div>
-        <p className="2xl:text-lg text-[14px] xl:text-[12px] font-[400] -mt-2">Already have an account <a href="#" className="underline hover:text-[#234343]">Sign in</a> </p>
+        <p className="2xl:text-lg text-[14px] xl:text-[12px] font-[400] -mt-2">Already have an account <a href="#" className="underline hover:text-[#fff] text-[#e3b631]">Sign in</a> </p>
 
     </motion.div>
 }
