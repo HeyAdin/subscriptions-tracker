@@ -1,5 +1,5 @@
 import { motion } from "motion/react"
-import { Input } from "../pages/Input"
+import { Input } from "./Input"
 import { useCallback, useState } from "react";
 
 export const SignupForm = () => {
