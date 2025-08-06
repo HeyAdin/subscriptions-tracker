@@ -27,7 +27,7 @@ export const Navbar = memo(({ navText }) => {
             {navText.map((title, index) => {
                 {
                     if (title === 'Sign in' || title === 'Sign up') {
-                        return <div key={index} className='cursor-pointer text-sm 2xl:text-lg font-[700] lg:px-6 lg:py-1 px-1 hover:bg-[#ffffff] duration-300 transform hover:-translate-y-1 rounded-2xl bg-[#e3b631] hover:text-[#7d5bd3]' >
+                        return <div key={index} className='cursor-pointer text-sm 2xl:text-lg font-[700] lg:px-6 lg:py-1 px-1 hover:bg-[#ffffff] duration-300 transform hover:-translate-y-1 rounded-2xl bg-[#E3B616] hover:text-[#7d5bd3]' >
                             {title}
                         </div>
                     }
