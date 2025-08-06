@@ -4,4 +4,8 @@
 
 @theme {
   --font-main: "Lexend"; 
+  --color-dark-purple : oklch(0.2002 0 0);
+  --color-main-purple : oklch(0.4957 0.2377 298.21);
+  --color-dark : oklch(0.2768 0 0 / 70%);
+  --color-btn : oklch(0.7942 0.1586 90.23);
 }
