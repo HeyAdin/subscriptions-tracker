@@ -15,7 +15,7 @@ export const Dashboard = () => {
                 {/* top search bar and sign out */}
                 <div className="flex items-center justify-between ">
                     <Searchbar />
-                    <Button btnText={"Sign Out"} handleOnclick={()=>{}} />
+                    <Button btnText={"Sign Out"} handleOnclick={() => { }} />
                 </div>
 
                 {/* Add subscription and calender */}
@@ -59,7 +59,7 @@ export const Dashboard = () => {
                             </div>
                         </div>
                     </div>
-                    
+
                     <div>
                         Upcoming Payments reminders
                         <div>paymentCard reminder</div>
