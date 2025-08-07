@@ -5,7 +5,7 @@ export const Input = memo(({ inputType, inputTitle, inputPlaceholder, inuputFunc
             {inputTitle}
         </div>
         <input required
-            className=" w-full bg-gradient-to-l 2xl:px-2 from-[#211a50] to-[#726594] text-white border-0 rounded-md md:p-2 p-1 mb-1 xl:p-1 xl:text-[12px] 2xl:text-lg focus:bg-[#4c4b4d] focus:outline-none tranistion ease-in-out duration-150 placeholder-[#cfccd1]"
+            className=" w-full bg-gradient-to-l 2xl:px-2 from-[#211a50] to-[#301a66] text-white border-0 rounded-md md:p-2 p-1 mb-1 xl:p-1 xl:text-[12px] 2xl:text-lg focus:bg-[#4c4b4d] focus:outline-none tranistion ease-in-out duration-150 placeholder-[#cfccd1]"
             type={inputType}
             placeholder={inputPlaceholder}
             onChange={inuputFunction} />
