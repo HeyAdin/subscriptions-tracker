@@ -62,23 +62,24 @@ const subscriptionSchema = new mongoose.Schema({
     }
 },{timestamps : true})
 
-subscriptionSchema.pre("save", function (next) {
-    if (!this.renewalDate) {
-        const renewalPeriod = {
-            daily: 1,
-            weekly: 7,
-            monthly: 30,
-            yearly: 365
-        }
-        const renewalDate = new Date(this.startDate);
-        this.renewalDate.setDate(this.renewalDate.getDate() + renewalPeriod[this.frequency]);
-    }
+subscriptionSchema.pre('save', function (next) {
+  if(!this.renewalDate) {
+    const renewalPeriods = {
+      daily: 1,
+      weekly: 7,
+      monthly: 30,
+      yearly: 365,
+    };
 
-    if (this.renewalDate < new Date()) {
-        this.status = 'expired'
-    }
+    this.renewalDate = new Date(this.startDate);
+    this.renewalDate.setDate(this.renewalDate.getDate() + renewalPeriods[this.frequency]);
+  }
 
-    next();
+  if (this.renewalDate < new Date()) {
+    this.status = 'expired';
+  }
+
+  next();
 });
 
 const Subscription = mongoose.model('Subscription', subscriptionSchema);
