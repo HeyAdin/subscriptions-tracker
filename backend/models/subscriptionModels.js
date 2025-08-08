@@ -1,8 +1,8 @@
-import mongoose, { mongo } from "mongoose";
+import mongoose from "mongoose";
 
 const subscriptionSchema = new mongoose.Schema({
     name: {
-        type: "String",
+        type: String,
         required: [true, "Subscription name is required"],
         trim: true,
         minLength: 1,
@@ -24,7 +24,7 @@ const subscriptionSchema = new mongoose.Schema({
     },
     category: {
         type: String,
-        enum: ['sports', 'news', 'entertainment', 'lifestyle', 'technology', 'finance', 'politics', 'other'],
+        enum: ['sports', 'entertainment', 'lifestyle', 'finance', 'bills', 'education', 'groceries'],
         required: [true, "Subscription category is required"]
     },
     paymentMethod: {
@@ -48,7 +48,9 @@ const subscriptionSchema = new mongoose.Schema({
     },
     renewalDate: {
         type: Date,
-        validate: { function(value) { return value >= this.startDate } },
+        validate: function(value) { 
+            return value >= this.startDate 
+        },
         message: "Renewal date must be after start date",
     },
 
@@ -58,7 +60,7 @@ const subscriptionSchema = new mongoose.Schema({
         required: true,
         index: true,
     }
-}, { timestamps });
+},{timestamps : true})
 
 subscriptionSchema.pre("save", function (next) {
     if (!this.renewalDate) {
@@ -72,13 +74,13 @@ subscriptionSchema.pre("save", function (next) {
         this.renewalDate.setDate(this.renewalDate.getDate() + renewalPeriod[this.frequency]);
     }
 
-    if(this.renewalDate<new Date()){
+    if (this.renewalDate < new Date()) {
         this.status = 'expired'
     }
 
     next();
 });
 
-const Subscription = mongoose.model('Subscription',subscriptionSchema);
+const Subscription = mongoose.model('Subscription', subscriptionSchema);
 
 export default Subscription;
