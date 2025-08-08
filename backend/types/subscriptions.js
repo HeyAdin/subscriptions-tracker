@@ -6,7 +6,7 @@ export const subscriptionInput = zod.object({
     currency : zod.string(), 
     frequency : zod.string().min(3).max(20), 
     category : zod.string().min(2).max(20), 
-    paymenMethod: zod.string().min(2).max(20), 
-    startDate:zod.date().max(new Date(), { error: "Too young!" }),
+    paymentMethod: zod.string().min(2).max(20), 
+    startDate:zod.string().min(1).max(20),
     status : zod.string()
 });
