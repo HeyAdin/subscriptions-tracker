@@ -5,16 +5,40 @@ import { subscriptionInput } from "../types/subscriptions.js";
 import Subscription from "../models/subscriptionModels.js";
 const router = Router();
 
-router.get('/', authorizeUser, (req, res) => {
-    const userId = req.user._id;
+router.get('/', authorizeUser, async (req, res) => {
+    try {
+        const session = await mongoose.startSession();
+        session.startTransaction();
+        const userId = req.user._id;
+        const subscriptions = await Subscription.find({ user: userId });
+        if (!subscriptions) {
+            const error = new Error("error fetching while user's subscriptions");
+            error.statusCode = 401;
+            throw error;
+            return;
+        }
+        await session.commitTransaction();
+        session.endSession();
 
-    res.json({ msg: "Get all subscription" });
+        res.status(200).json({
+            success: true,
+            message: "subscriptions fetching successful",
+            data: subscriptions
+        });
+
+    }
+    catch (e) {
+        await session.abortTransaction();
+        session.endSession();
+        next(e);
+    }
+
 });
 router.get('/:id', (req, res) => {
     res.json({ msg: "Get subscription details" });
 });
 
-router.post('/', authorizeUser, async (req, res ,next) => {
+router.post('/', authorizeUser, async (req, res, next) => {
     const session = await mongoose.startSession();
     session.startTransaction();
     try {
@@ -25,6 +49,7 @@ router.post('/', authorizeUser, async (req, res ,next) => {
         if (!validateInput.success) {
             console.log(validateInput);
             const error = new Error(validateInput.error.issues[0].message);
+            error.statusCode = 409;
             throw error;
             return;
         }
@@ -60,10 +85,6 @@ router.put('/:id', (req, res) => {
 
 router.delete('/:id', (req, res) => {
     res.json({ msg: "Delete subscription" });
-});
-
-router.get('/user/:id', (req, res) => {
-    res.json({ msg: "Get all user subscription" });
 });
 
 router.put('/:id/cancel', (req, res) => {
