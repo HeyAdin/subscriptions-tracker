@@ -9,7 +9,31 @@ import netflixLogo from '../assets/netflix.svg'
 import primeLogo from '../assets/amazonprime.svg'
 import logo from '../assets/logo.png';
 import { PaymentReminderCard } from "../components/PaymentReminderCard"
+import { useEffect, useState } from "react"
 export const Dashboard = () => {
+    const [subscriptions, setSubscriptions] = useState([]);
+    const token = localStorage.getItem("token");
+    if(!token){
+        console.log("you are not allowed");
+        return <div>not allowed</div>;
+    }
+    useEffect(() => {
+        fetch('http://localhost:3200/api/v1/subscriptions/', {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                "authorization": 'Bearer '+token
+            }
+        })
+        .then(async(response)=>{
+            const json = await response.json();
+            console.log(json);
+            if(json){
+                  
+            }
+        })
+    }, []);
+
     return <div className="h-screen w-screen bg-gradient-to-bl from-dark-purple to-main-purple ">
         <div className="flex ">
             {/* SideBar */}
@@ -95,10 +119,11 @@ export const Dashboard = () => {
 
                     <div className="2xl:flex-1/7 xl:flex-1/6">
                         <Heading2 headingText={"Upcoming Payments reminders"} />
-                        <div className="mt-5">
+                        <div className="mt-5 flex flex-col">
                             <PaymentReminderCard />
                             <PaymentReminderCard />
                             <PaymentReminderCard />
+                            <Button btnText={"view full list"} buttonType={"purple"} />
                         </div>
                     </div>
                 </div>
