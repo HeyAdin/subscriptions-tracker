@@ -10,7 +10,7 @@ import primeLogo from '../assets/amazonprime.svg'
 import logo from '../assets/logo.png';
 import { PaymentReminderCard } from "../components/PaymentReminderCard"
 import { useEffect, useState } from "react"
-export const Dashboard = () => {
+export default function Dashboard(){
     const [subscriptions, setSubscriptions] = useState([]);
     const token = localStorage.getItem("token");
     if(!token){
