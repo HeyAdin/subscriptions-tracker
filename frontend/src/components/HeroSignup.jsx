@@ -12,7 +12,7 @@ export const HeroSignup = memo(() => {
             opacity: 1
         }}
         transition={{
-            duration: 1
+            duration: 0.7
         }}
         className="relative hidden lg:block">
         {/* Hero Image */}
