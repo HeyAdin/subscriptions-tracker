@@ -1,21 +1,19 @@
 import { motion } from "motion/react"
 import { Input } from "./Input"
 import { useCallback, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 export const SignupForm = () => {
+    const navigate = useNavigate();
     const [firstName, setFirstName] = useState("")
     const [lastName, setLastName] = useState("");
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [error, setError] = useState(null);
+    const [loading, setLoading] = useState(false);
     function submitForm() {
-        const payload = {
-            firstName,
-            lastName,
-            email,
-            password
-        };
+        const payload = { firstName, lastName, email, password };
+        setLoading(loading => !loading);
         fetch('http://localhost:3200/api/v1/auth/sign-up', {
             method: 'POST',
             headers: {
@@ -31,7 +29,8 @@ export const SignupForm = () => {
                 }
                 const token = res.data.token;
                 localStorage.setItem("token", token);
-                alert("user created");
+                setLoading(loading => !loading);
+                navigate('/');
             })
             .catch((err) => {
                 console.error("Fetch error:", err);
@@ -41,22 +40,22 @@ export const SignupForm = () => {
     const inputFunctionPassword = useCallback((e) => {
         console.log("I am input password")
         debouncedInput(e, setPassword, "password", setError);
-    },[password]);
+    }, [password]);
 
     const inputFunctionFirstName = useCallback((e) => {
         console.log("I am input firstname")
         debouncedInput(e, setFirstName, "firstName", setError);
-    },[firstName]);
+    }, [firstName]);
 
     const inputFunctionLastName = useCallback((e) => {
         console.log("I am input lastname")
         debouncedInput(e, setLastName, "lastName", setError);
-    },[lastName]);
+    }, [lastName]);
 
     const inputFunctionEmail = useCallback((e) => {
         console.log("I am input email")
         debouncedInput(e, setEmail, "email", setError);
-    },[email]);
+    }, [email]);
 
     return <motion.div
         initial={{
@@ -83,7 +82,8 @@ export const SignupForm = () => {
             {error ? <div className="text-red-700 text-sm text-center">{error}</div> : null}
             <button
                 onClick={submitForm}
-                className="bg-[#E3B616] text-center text-md py-1 px-4 xl:text-sm 2xl:text-2xl 2xl:w-[200px] xl:py-1 shadow-sm  rounded-3xl mt-4 cursor-pointer hover:bg-[#fff] hover:text-[#7d5bd3] xl:px-5 xl:w-[150px] m-auto transform hover:-translate-y-1 duration-300">Sign Up</button>
+                disabled={loading}
+                className={` ${loading ? "bg-[#706d63]" : "bg-[#E3B616]"} text-center text-md py-1 px-4 xl:text-sm 2xl:text-2xl 2xl:w-[200px] xl:py-1 shadow-sm  rounded-3xl mt-4 cursor-pointer hover:bg-[#fff] hover:text-[#7d5bd3] xl:px-5 xl:w-[150px] m-auto transform hover:-translate-y-1 duration-300`} >Sign Up</button>
         </div>
         <p className="2xl:text-lg text-[14px] xl:text-[12px] font-[400] -mt-2">Already have an account <Link to='/sign-in' className="underline hover:text-[#fff] text-[#E3B616]">Sign in</Link> </p>
 
