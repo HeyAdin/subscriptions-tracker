@@ -1,5 +1,5 @@
 import { motion } from "motion/react"
-export const PaymentReminderCard = ({expDate,reminderTitle, reminderDescription, time}) => {
+export const PaymentReminderCard = ({ expDate, reminderTitle, reminderDescription, time }) => {
     return <motion.div
         initial={{
             opacity: 0,
@@ -9,12 +9,19 @@ export const PaymentReminderCard = ({expDate,reminderTitle, reminderDescription,
             opacity: 1,
             y: 0
         }}
+        whileHover={{
+            y: -10,
+            transition: {
+                duration: 0.3,
+                ease: "easeOut"
+            }
+        }}
         transition={{
             duration: 0.7,
             ease: "easeOut"
         }}
-        className="flex 2xl:gap-7 xl:gap-5 items-center 2xl:py-3 xl:py-2 2xl:px-4 xl:px-3 rounded-xl 2xl:my-3 xl:my-2 hover:bg-dark transform hover:-translate-y-1 duration-300" >
-        <div className="rounded-[50%] 2xl:h-15 2xl:w-15 xl:h-10 xl:w-10 border text-center flex justify-center items-center bg-dark">
+        className="flex 2xl:gap-7 xl:gap-5 items-center 2xl:py-3 xl:py-2 2xl:px-4 xl:px-3 rounded-xl 2xl:my-3 xl:my-2 hover:bg-gradient-to-l from-0% to-dark " >
+        <div className="rounded-[50%] 2xl:min-h-15 2xl:min-w-15 xl:h-10 xl:w-10 border text-center flex justify-center items-center bg-dark">
             <p className="2xl:text-2xl xl:text-[16px] font-bold ">{expDate}</p>
         </div>
         <div>
